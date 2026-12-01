@@ -1,16 +1,18 @@
 @import "tailwindcss";
 
 @theme {
-  --color-navy: #0F2854;
-  --color-cobalt: #1C4D8D;
-  --color-mid: #4988C4;
-  --color-frost: #BDE8F5;
+  --color-navy: #0f2854;
+  --color-cobalt: #1c4d8d;
+  --color-mid: #4988c4;
+  --color-frost: #bde8f5;
   --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
   --font-serif: "DM Serif Display", ui-serif, Georgia, serif;
   --font-mono: "DM Mono", ui-monospace, "Cascadia Code", monospace;
 }
 
-*, *::before, *::after {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
 }
 
@@ -20,7 +22,7 @@ html {
 
 body {
   font-family: "DM Sans", ui-sans-serif, system-ui, sans-serif;
-  background-color: #0F2854;
+  background-color: #0f2854;
   color: #ffffff;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -29,8 +31,14 @@ body {
 
 /* Page entrance animation */
 @keyframes page-in {
-  from { opacity: 0; transform: translateY(10px); }
-  to   { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .page-enter {
@@ -39,8 +47,14 @@ body {
 
 /* Scroll-triggered fade-up */
 @keyframes fade-up {
-  from { opacity: 0; transform: translateY(20px); }
-  to   { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .reveal {
@@ -81,7 +95,7 @@ body {
 /* Thin divider */
 .rule {
   height: 1px;
-  background: linear-gradient(90deg, transparent, #BDE8F5 30%, #BDE8F5 70%, transparent);
+  background: linear-gradient(90deg, transparent, #bde8f5 30%, #bde8f5 70%, transparent);
   opacity: 0.18;
 }
 
@@ -115,7 +129,7 @@ body {
 .prose-campaign h3 {
   font-size: 1.125rem;
   font-weight: 600;
-  color: rgba(255,255,255,0.9);
+  color: rgba(255, 255, 255, 0.9);
   margin-top: 2rem;
   margin-bottom: 0.5rem;
 }
@@ -123,7 +137,7 @@ body {
 .prose-campaign h4 {
   font-size: 1rem;
   font-weight: 600;
-  color: rgba(255,255,255,0.8);
+  color: rgba(255, 255, 255, 0.8);
   margin-top: 1.5rem;
   margin-bottom: 0.5rem;
   text-transform: uppercase;
@@ -131,7 +145,7 @@ body {
 }
 
 .prose-campaign p {
-  color: rgba(255,255,255,0.75);
+  color: rgba(255, 255, 255, 0.75);
   line-height: 1.8;
   margin-bottom: 1.25rem;
   font-size: 1rem;
@@ -139,27 +153,33 @@ body {
 
 .prose-campaign ul,
 .prose-campaign ol {
-  color: rgba(255,255,255,0.75);
+  color: rgba(255, 255, 255, 0.75);
   padding-left: 1.5rem;
   margin-bottom: 1.25rem;
   line-height: 1.75;
 }
 
-.prose-campaign ul { list-style-type: disc; }
-.prose-campaign ol { list-style-type: decimal; }
-.prose-campaign li { margin-bottom: 0.35rem; }
+.prose-campaign ul {
+  list-style-type: disc;
+}
+.prose-campaign ol {
+  list-style-type: decimal;
+}
+.prose-campaign li {
+  margin-bottom: 0.35rem;
+}
 
 .prose-campaign blockquote {
-  border-left: 3px solid #4988C4;
+  border-left: 3px solid #4988c4;
   padding-left: 1.25rem;
   margin: 1.5rem 0;
-  color: rgba(255,255,255,0.6);
+  color: rgba(255, 255, 255, 0.6);
   font-style: italic;
 }
 
 .prose-campaign code {
-  background: rgba(73,136,196,0.15);
-  color: #BDE8F5;
+  background: rgba(73, 136, 196, 0.15);
+  color: #bde8f5;
   padding: 0.15em 0.4em;
   border-radius: 3px;
   font-size: 0.875em;
@@ -167,8 +187,8 @@ body {
 }
 
 .prose-campaign pre {
-  background: rgba(28,77,141,0.4);
-  border: 1px solid rgba(189,232,245,0.1);
+  background: rgba(28, 77, 141, 0.4);
+  border: 1px solid rgba(189, 232, 245, 0.1);
   border-radius: 4px;
   padding: 1.25rem;
   overflow-x: auto;
@@ -178,7 +198,7 @@ body {
 .prose-campaign pre code {
   background: transparent;
   padding: 0;
-  color: rgba(255,255,255,0.85);
+  color: rgba(255, 255, 255, 0.85);
 }
 
 .prose-campaign table {
@@ -189,12 +209,12 @@ body {
 }
 
 .prose-campaign th {
-  background: rgba(28,77,141,0.5);
-  color: #BDE8F5;
+  background: rgba(28, 77, 141, 0.5);
+  color: #bde8f5;
   font-weight: 600;
   text-align: left;
   padding: 0.65rem 1rem;
-  border-bottom: 1px solid rgba(189,232,245,0.2);
+  border-bottom: 1px solid rgba(189, 232, 245, 0.2);
   font-size: 0.8rem;
   text-transform: uppercase;
   letter-spacing: 0.05em;
@@ -202,58 +222,216 @@ body {
 
 .prose-campaign td {
   padding: 0.65rem 1rem;
-  color: rgba(255,255,255,0.7);
-  border-bottom: 1px solid rgba(255,255,255,0.06);
+  color: rgba(255, 255, 255, 0.7);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
 }
 
-.prose-campaign tr:last-child td { border-bottom: none; }
+.prose-campaign tr:last-child td {
+  border-bottom: none;
+}
 
 .prose-campaign a {
-  color: #BDE8F5;
+  color: #bde8f5;
   text-decoration: underline;
   text-underline-offset: 3px;
 }
 
-.prose-campaign a:hover { color: #ffffff; }
-.prose-campaign strong { color: rgba(255,255,255,0.9); font-weight: 600; }
+.prose-campaign a:hover {
+  color: #ffffff;
+}
+.prose-campaign strong {
+  color: rgba(255, 255, 255, 0.9);
+  font-weight: 600;
+}
 
 /* Print-only utility (hidden on screen, shown in @media print) */
-.print-only { display: none; }
+.print-only {
+  display: none;
+}
 
 /* ─── Document Viewer ───────────────────────────────────────────────────── */
 
 /* Measurement helpers (same font metrics as printed content) */
-.dv-measure-h1 { font-family: "DM Serif Display", serif; font-size: 22pt; font-weight: 400; line-height: 1.2; color: #0F2854; margin: 0 0 0.5rem; }
-.dv-measure-h2 { font-family: "DM Serif Display", serif; font-size: 16pt; font-weight: 400; line-height: 1.25; color: #1C4D8D; margin: 1.25rem 0 0.5rem; }
-.dv-measure-h3 { font-family: "DM Sans", sans-serif; font-size: 13pt; font-weight: 600; line-height: 1.3; color: #4988C4; margin: 1rem 0 0.4rem; }
-.dv-measure-h4 { font-family: "DM Sans", sans-serif; font-size: 10pt; font-weight: 600; line-height: 1.35; color: #4988C4; text-transform: uppercase; letter-spacing: 0.08em; margin: 0.85rem 0 0.35rem; }
-.dv-measure-p  { font-family: "DM Sans", sans-serif; font-size: 11pt; line-height: 1.65; color: #1a1a2e; margin: 0 0 0.9rem; }
-.dv-measure-list { font-family: "DM Sans", sans-serif; font-size: 11pt; line-height: 1.65; color: #1a1a2e; margin: 0 0 0.9rem; padding-left: 1.4rem; }
-.dv-measure-pre { font-family: "DM Mono", monospace; font-size: 9pt; line-height: 1.5; background: #EDF5FD; padding: 0.5rem 0.75rem; margin: 0 0 0.9rem; }
-.dv-measure-hr  { border: none; border-top: 1px solid #BDE8F5; margin: 1rem 0; }
+.dv-measure-h1 {
+  font-family: "DM Serif Display", serif;
+  font-size: 22pt;
+  font-weight: 400;
+  line-height: 1.2;
+  color: #0f2854;
+  margin: 0 0 0.5rem;
+}
+.dv-measure-h2 {
+  font-family: "DM Serif Display", serif;
+  font-size: 16pt;
+  font-weight: 400;
+  line-height: 1.25;
+  color: #1c4d8d;
+  margin: 1.25rem 0 0.5rem;
+}
+.dv-measure-h3 {
+  font-family: "DM Sans", sans-serif;
+  font-size: 13pt;
+  font-weight: 600;
+  line-height: 1.3;
+  color: #4988c4;
+  margin: 1rem 0 0.4rem;
+}
+.dv-measure-h4 {
+  font-family: "DM Sans", sans-serif;
+  font-size: 10pt;
+  font-weight: 600;
+  line-height: 1.35;
+  color: #4988c4;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin: 0.85rem 0 0.35rem;
+}
+.dv-measure-p {
+  font-family: "DM Sans", sans-serif;
+  font-size: 11pt;
+  line-height: 1.65;
+  color: #1a1a2e;
+  margin: 0 0 0.9rem;
+}
+.dv-measure-list {
+  font-family: "DM Sans", sans-serif;
+  font-size: 11pt;
+  line-height: 1.65;
+  color: #1a1a2e;
+  margin: 0 0 0.9rem;
+  padding-left: 1.4rem;
+}
+.dv-measure-pre {
+  font-family: "DM Mono", monospace;
+  font-size: 9pt;
+  line-height: 1.5;
+  background: #edf5fd;
+  padding: 0.5rem 0.75rem;
+  margin: 0 0 0.9rem;
+}
+.dv-measure-hr {
+  border: none;
+  border-top: 1px solid #bde8f5;
+  margin: 1rem 0;
+}
 
 /* Page content typography */
-.dv-h1 { font-family: "DM Serif Display", serif; font-size: 22pt; font-weight: 400; line-height: 1.2; color: #0F2854; margin: 0 0 0.5rem; }
-.dv-h2 { font-family: "DM Serif Display", serif; font-size: 16pt; font-weight: 400; line-height: 1.25; color: #1C4D8D; border-bottom: 0.5px solid #BDE8F5; padding-bottom: 3pt; margin: 1.25rem 0 0.5rem; }
-.dv-h3 { font-family: "DM Sans", sans-serif; font-size: 13pt; font-weight: 600; line-height: 1.3; color: #4988C4; margin: 1rem 0 0.4rem; }
-.dv-h4 { font-family: "DM Sans", sans-serif; font-size: 10pt; font-weight: 600; line-height: 1.35; color: #4988C4; text-transform: uppercase; letter-spacing: 0.08em; margin: 0.85rem 0 0.35rem; }
-.dv-p  { font-family: "DM Sans", sans-serif; font-size: 11pt; line-height: 1.65; color: #1a1a2e; margin: 0 0 0.9rem; }
-.dv-p strong { color: #0F2854; font-weight: 700; }
-.dv-p em { font-style: italic; }
-.dv-p code { font-family: "DM Mono", monospace; font-size: 9pt; background: #EDF5FD; color: #0F2854; border: 0.5px solid #BDE8F5; border-radius: 2px; padding: 1px 4px; }
-.dv-blockquote { font-family: "DM Serif Display", serif; font-style: italic; font-size: 12pt; color: #1C4D8D; border-left: 2.5px solid #4988C4; background: #EDF5FD; padding: 0.4rem 0.7rem; margin: 0.5rem 0 0.9rem; }
-.dv-list { font-family: "DM Sans", sans-serif; font-size: 11pt; line-height: 1.65; color: #1a1a2e; margin: 0 0 0.9rem; padding-left: 1.4rem; }
-.dv-list ul { list-style: disc; padding-left: 1.2rem; }
-.dv-list ol { list-style: decimal; padding-left: 1.2rem; }
-.dv-list li { margin-bottom: 0.25rem; }
-.dv-pre { font-family: "DM Mono", monospace; font-size: 9pt; line-height: 1.5; background: #EDF5FD; border-left: 3px solid #4988C4; color: #0F2854; padding: 0.4rem 0.65rem; margin: 0 0 0.9rem; white-space: pre-wrap; word-break: break-word; }
-.dv-hr  { border: none; border-top: 0.5px solid #BDE8F5; margin: 0.9rem 0; }
-.dv-image { margin: 0 0 0.9rem; text-align: center; }
+.dv-h1 {
+  font-family: "DM Serif Display", serif;
+  font-size: 22pt;
+  font-weight: 400;
+  line-height: 1.2;
+  color: #0f2854;
+  margin: 0 0 0.5rem;
+}
+.dv-h2 {
+  font-family: "DM Serif Display", serif;
+  font-size: 16pt;
+  font-weight: 400;
+  line-height: 1.25;
+  color: #1c4d8d;
+  border-bottom: 0.5px solid #bde8f5;
+  padding-bottom: 3pt;
+  margin: 1.25rem 0 0.5rem;
+}
+.dv-h3 {
+  font-family: "DM Sans", sans-serif;
+  font-size: 13pt;
+  font-weight: 600;
+  line-height: 1.3;
+  color: #4988c4;
+  margin: 1rem 0 0.4rem;
+}
+.dv-h4 {
+  font-family: "DM Sans", sans-serif;
+  font-size: 10pt;
+  font-weight: 600;
+  line-height: 1.35;
+  color: #4988c4;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin: 0.85rem 0 0.35rem;
+}
+.dv-p {
+  font-family: "DM Sans", sans-serif;
+  font-size: 11pt;
+  line-height: 1.65;
+  color: #1a1a2e;
+  margin: 0 0 0.9rem;
+}
+.dv-p strong {
+  color: #0f2854;
+  font-weight: 700;
+}
+.dv-p em {
+  font-style: italic;
+}
+.dv-p code {
+  font-family: "DM Mono", monospace;
+  font-size: 9pt;
+  background: #edf5fd;
+  color: #0f2854;
+  border: 0.5px solid #bde8f5;
+  border-radius: 2px;
+  padding: 1px 4px;
+}
+.dv-blockquote {
+  font-family: "DM Serif Display", serif;
+  font-style: italic;
+  font-size: 12pt;
+  color: #1c4d8d;
+  border-left: 2.5px solid #4988c4;
+  background: #edf5fd;
+  padding: 0.4rem 0.7rem;
+  margin: 0.5rem 0 0.9rem;
+}
+.dv-list {
+  font-family: "DM Sans", sans-serif;
+  font-size: 11pt;
+  line-height: 1.65;
+  color: #1a1a2e;
+  margin: 0 0 0.9rem;
+  padding-left: 1.4rem;
+}
+.dv-list ul {
+  list-style: disc;
+  padding-left: 1.2rem;
+}
+.dv-list ol {
+  list-style: decimal;
+  padding-left: 1.2rem;
+}
+.dv-list li {
+  margin-bottom: 0.25rem;
+}
+.dv-pre {
+  font-family: "DM Mono", monospace;
+  font-size: 9pt;
+  line-height: 1.5;
+  background: #edf5fd;
+  border-left: 3px solid #4988c4;
+  color: #0f2854;
+  padding: 0.4rem 0.65rem;
+  margin: 0 0 0.9rem;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.dv-hr {
+  border: none;
+  border-top: 0.5px solid #bde8f5;
+  margin: 0.9rem 0;
+}
+.dv-image {
+  margin: 0 0 0.9rem;
+  text-align: center;
+}
 
 /* Print: hide viewer chrome, show only pages */
 @media print {
   .dv-topbar,
-  .no-print { display: none !important; }
+  .no-print {
+    display: none !important;
+  }
 
   .dv-viewer {
     background: white !important;
@@ -276,17 +454,43 @@ body {
   }
 
   /* Utilities */
-  .print-only { display: block !important; }
-  nav, footer, .no-print { display: none !important; }
+  .print-only {
+    display: block !important;
+  }
+  nav,
+  footer,
+  .no-print {
+    display: none !important;
+  }
 
   /* Reset screen layout */
-  body, html { background: white !important; color: #1a1a2e !important; }
-  .bg-navy, [class*="bg-navy"], .page-enter { background: white !important; }
-  .min-h-screen { min-height: unset !important; }
-  .pt-24 { padding-top: 0 !important; }
-  .pb-20 { padding-bottom: 0 !important; }
-  .px-6 { padding-left: 0 !important; padding-right: 0 !important; }
-  .max-w-3xl { max-width: 100% !important; padding: 0 !important; }
+  body,
+  html {
+    background: white !important;
+    color: #1a1a2e !important;
+  }
+  .bg-navy,
+  [class*="bg-navy"],
+  .page-enter {
+    background: white !important;
+  }
+  .min-h-screen {
+    min-height: unset !important;
+  }
+  .pt-24 {
+    padding-top: 0 !important;
+  }
+  .pb-20 {
+    padding-bottom: 0 !important;
+  }
+  .px-6 {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+  .max-w-3xl {
+    max-width: 100% !important;
+    padding: 0 !important;
+  }
 
   /* ── Running header (position: fixed repeats on every page in Chrome) ── */
   .print-running-header {
@@ -299,15 +503,15 @@ body {
     align-items: baseline;
     font-family: "DM Sans", sans-serif;
     font-size: 7.5pt;
-    color: #4988C4;
-    border-bottom: 0.5pt solid #BDE8F5;
+    color: #4988c4;
+    border-bottom: 0.5pt solid #bde8f5;
     padding-bottom: 4pt;
     letter-spacing: 0.01em;
   }
 
   .print-running-header-title {
     font-weight: 600;
-    color: #1C4D8D;
+    color: #1c4d8d;
     font-size: 7pt;
     max-width: 55%;
     overflow: hidden;
@@ -326,8 +530,8 @@ body {
     align-items: baseline;
     font-family: "DM Sans", sans-serif;
     font-size: 7.5pt;
-    color: #4988C4;
-    border-top: 0.5pt solid #BDE8F5;
+    color: #4988c4;
+    border-top: 0.5pt solid #bde8f5;
     padding-top: 4pt;
   }
 
@@ -335,7 +539,7 @@ body {
     font-family: "DM Serif Display", serif;
     font-style: italic;
     font-size: 8.5pt;
-    color: #1C4D8D;
+    color: #1c4d8d;
   }
 
   /* ── Cover page (2/3 of page 1) ───────────────────────────────────────── */
@@ -343,7 +547,7 @@ body {
     display: flex !important;
     flex-direction: column;
     justify-content: flex-end;
-    background: #0F2854 !important;
+    background: #0f2854 !important;
     min-height: 17cm;
     padding: 2cm 2.5cm 1.8cm;
     margin: 0 -2cm;
@@ -358,7 +562,7 @@ body {
     font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 0.14em;
-    color: #BDE8F5;
+    color: #bde8f5;
     margin-bottom: 1.2cm;
   }
 
@@ -389,7 +593,7 @@ body {
   .print-cover-author {
     font-size: 10pt;
     font-weight: 600;
-    color: #BDE8F5;
+    color: #bde8f5;
     margin-bottom: 2pt;
   }
 
@@ -416,10 +620,10 @@ body {
     font-family: "DM Serif Display", serif;
     font-size: 22pt;
     font-weight: 400;
-    color: #0F2854;
+    color: #0f2854;
     margin-bottom: 0.7cm;
     padding-bottom: 5pt;
-    border-bottom: 0.75pt solid #BDE8F5;
+    border-bottom: 0.75pt solid #bde8f5;
   }
 
   .print-toc-entry {
@@ -433,20 +637,20 @@ body {
   .print-toc-entry.level-1 {
     font-weight: 600;
     font-size: 11pt;
-    color: #0F2854;
+    color: #0f2854;
     margin-top: 5pt;
   }
 
   .print-toc-entry.level-2 {
     padding-left: 1.2cm;
     font-size: 10.5pt;
-    color: #1C4D8D;
+    color: #1c4d8d;
   }
 
   .print-toc-entry.level-3 {
     padding-left: 2.3cm;
     font-size: 10pt;
-    color: #4988C4;
+    color: #4988c4;
   }
 
   /* ── Article header (title, date shown on content page) ──────────────── */
@@ -454,19 +658,21 @@ body {
     font-family: "DM Serif Display", serif !important;
     font-size: 26pt !important;
     font-weight: 400 !important;
-    color: #0F2854 !important;
+    color: #0f2854 !important;
     letter-spacing: -0.025em !important;
     line-height: 1.2 !important;
   }
 
-  article time { color: #4988C4 !important; }
+  article time {
+    color: #4988c4 !important;
+  }
 
   /* ── Prose typography ─────────────────────────────────────────────────── */
   .prose-campaign h1 {
     font-family: "DM Serif Display", serif !important;
     font-size: 22pt !important;
     font-weight: 400 !important;
-    color: #0F2854 !important;
+    color: #0f2854 !important;
     letter-spacing: -0.02em !important;
     break-after: avoid;
     page-break-after: avoid;
@@ -476,8 +682,8 @@ body {
     font-family: "DM Serif Display", serif !important;
     font-size: 16pt !important;
     font-weight: 400 !important;
-    color: #1C4D8D !important;
-    border-bottom: 0.5pt solid #BDE8F5 !important;
+    color: #1c4d8d !important;
+    border-bottom: 0.5pt solid #bde8f5 !important;
     padding-bottom: 4pt !important;
     letter-spacing: -0.01em !important;
     break-after: avoid;
@@ -488,7 +694,7 @@ body {
     font-family: "DM Sans", sans-serif !important;
     font-size: 13pt !important;
     font-weight: 600 !important;
-    color: #4988C4 !important;
+    color: #4988c4 !important;
     break-after: avoid;
     page-break-after: avoid;
   }
@@ -497,7 +703,7 @@ body {
     font-family: "DM Sans", sans-serif !important;
     font-size: 10pt !important;
     font-weight: 600 !important;
-    color: #4988C4 !important;
+    color: #4988c4 !important;
     text-transform: uppercase !important;
     letter-spacing: 0.08em !important;
     break-after: avoid;
@@ -512,16 +718,22 @@ body {
     line-height: 1.65 !important;
   }
 
-  .prose-campaign strong { color: #0F2854 !important; font-weight: 700 !important; }
-  .prose-campaign a { color: #1C4D8D !important; text-decoration: underline !important; }
+  .prose-campaign strong {
+    color: #0f2854 !important;
+    font-weight: 700 !important;
+  }
+  .prose-campaign a {
+    color: #1c4d8d !important;
+    text-decoration: underline !important;
+  }
 
   .prose-campaign blockquote {
     font-family: "DM Serif Display", serif !important;
     font-style: italic !important;
     font-size: 12pt !important;
-    color: #1C4D8D !important;
-    border-left: 2.5pt solid #4988C4 !important;
-    background: #EDF5FD !important;
+    color: #1c4d8d !important;
+    border-left: 2.5pt solid #4988c4 !important;
+    background: #edf5fd !important;
     padding: 0.45cm 0.75cm !important;
     margin: 0.5cm 0 !important;
   }
@@ -529,18 +741,18 @@ body {
   .prose-campaign code {
     font-family: "DM Mono", monospace !important;
     font-size: 9pt !important;
-    background: #EDF5FD !important;
-    color: #0F2854 !important;
-    border: 0.5pt solid #BDE8F5 !important;
+    background: #edf5fd !important;
+    color: #0f2854 !important;
+    border: 0.5pt solid #bde8f5 !important;
   }
 
   .prose-campaign pre {
     font-family: "DM Mono", monospace !important;
     font-size: 9pt !important;
-    background: #EDF5FD !important;
+    background: #edf5fd !important;
     border: none !important;
-    border-left: 3pt solid #4988C4 !important;
-    color: #0F2854 !important;
+    border-left: 3pt solid #4988c4 !important;
+    color: #0f2854 !important;
     padding: 0.4cm 0.65cm !important;
   }
 
@@ -552,8 +764,8 @@ body {
 
   .prose-campaign th {
     font-family: "DM Sans", sans-serif !important;
-    background: #0F2854 !important;
-    color: #BDE8F5 !important;
+    background: #0f2854 !important;
+    color: #bde8f5 !important;
     font-size: 8pt !important;
     font-weight: 600 !important;
     text-transform: uppercase !important;
@@ -564,14 +776,22 @@ body {
     font-family: "DM Sans", sans-serif !important;
     color: #1a1a2e !important;
     font-size: 10pt !important;
-    border-bottom: 0.5pt solid #BDE8F5 !important;
+    border-bottom: 0.5pt solid #bde8f5 !important;
   }
 
-  .prose-campaign tr:last-child td { border-bottom: none !important; }
+  .prose-campaign tr:last-child td {
+    border-bottom: none !important;
+  }
 
   /* ── Dividers ─────────────────────────────────────────────────────────── */
   .rule {
-    background: linear-gradient(90deg, transparent, #BDE8F5 30%, #BDE8F5 70%, transparent) !important;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      #bde8f5 30%,
+      #bde8f5 70%,
+      transparent
+    ) !important;
     opacity: 0.45 !important;
     height: 1pt !important;
   }

@@ -5,9 +5,8 @@ import { siteConfig } from "../../config";
 export default function Hero() {
   const { t, i18n } = useTranslation();
   const tagline =
-    siteConfig.candidate.tagline[
-      i18n.language as keyof typeof siteConfig.candidate.tagline
-    ] ?? siteConfig.candidate.tagline.es;
+    siteConfig.candidate.tagline[i18n.language as keyof typeof siteConfig.candidate.tagline] ??
+    siteConfig.candidate.tagline.es;
 
   return (
     <section className="grain-overlay relative min-h-screen bg-navy flex flex-col items-center justify-center px-6 overflow-hidden">

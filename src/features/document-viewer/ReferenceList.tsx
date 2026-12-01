@@ -34,9 +34,7 @@ export function ReferenceList() {
               gap: "0.5rem",
             }}
           >
-            <span style={{ color: "#4988C4", flexShrink: 0 }}>
-              [{ref.number}]
-            </span>
+            <span style={{ color: "#4988C4", flexShrink: 0 }}>[{ref.number}]</span>
             <span>
               {ref.label}&nbsp;&mdash;&nbsp;
               <span

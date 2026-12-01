@@ -39,9 +39,7 @@ export default function Policies() {
           >
             {t("policies.pageTitle")}
           </h1>
-          <p className="text-white/45 mt-3 text-base">
-            {t("policies.pageSubtitle")}
-          </p>
+          <p className="text-white/45 mt-3 text-base">{t("policies.pageSubtitle")}</p>
         </div>
 
         {/* Category filters */}
@@ -98,11 +96,7 @@ export default function Policies() {
         {!loading && !error && filtered.length > 0 && (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
             {filtered.map((doc, i) => (
-              <DocumentCard
-                key={doc.slug}
-                doc={doc}
-                style={{ animationDelay: `${i * 60}ms` }}
-              />
+              <DocumentCard key={doc.slug} doc={doc} style={{ animationDelay: `${i * 60}ms` }} />
             ))}
           </div>
         )}
