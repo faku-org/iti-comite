@@ -47,9 +47,7 @@ export function InlineLink({ label, url }: InlineLinkProps) {
           />
         </svg>
       </a>
-      <sup style={{ color: "#4988C4", fontSize: "0.7em", marginLeft: 1 }}>
-        [{n}]
-      </sup>
+      <sup style={{ color: "#4988C4", fontSize: "0.7em", marginLeft: 1 }}>[{n}]</sup>
     </span>
   );
 }

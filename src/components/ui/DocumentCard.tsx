@@ -35,15 +35,11 @@ export default function DocumentCard({ doc, style }: DocumentCardProps) {
       </h3>
 
       {doc.excerpt && (
-        <p className="text-sm text-white/50 leading-relaxed mb-4 line-clamp-2">
-          {doc.excerpt}
-        </p>
+        <p className="text-sm text-white/50 leading-relaxed mb-4 line-clamp-2">{doc.excerpt}</p>
       )}
 
       <div className="flex items-center justify-between mt-auto">
-        <span className="text-xs text-white/35">
-          {formatDate(doc.date, i18n.language)}
-        </span>
+        <span className="text-xs text-white/35">{formatDate(doc.date, i18n.language)}</span>
         <span className="text-xs font-semibold text-mid group-hover:text-frost transition-colors">
           {t("policies.readMore")} &rarr;
         </span>

@@ -58,7 +58,7 @@ function renderHtml(html: string): ReactNode {
 function NodeView({ node }: { node: DocumentNode }) {
   switch (node.type) {
     case "heading": {
-      const Tag = (`h${node.level ?? 1}`) as "h1" | "h2" | "h3" | "h4";
+      const Tag = `h${node.level ?? 1}` as "h1" | "h2" | "h3" | "h4";
       return <Tag className={`dv-h${node.level ?? 1}`}>{renderHtml(node.content)}</Tag>;
     }
 

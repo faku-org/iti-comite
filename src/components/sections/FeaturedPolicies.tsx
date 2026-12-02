@@ -45,10 +45,7 @@ export default function FeaturedPolicies() {
           </Link>
         </div>
 
-        <div
-          ref={ref}
-          className={`reveal ${inView ? "visible" : ""}`}
-        >
+        <div ref={ref} className={`reveal ${inView ? "visible" : ""}`}>
           {loading ? (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
               {[0, 1, 2].map((i) => (
@@ -62,18 +59,12 @@ export default function FeaturedPolicies() {
           ) : featured.length > 0 ? (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
               {featured.map((doc, i) => (
-                <DocumentCard
-                  key={doc.slug}
-                  doc={doc}
-                  style={{ animationDelay: `${i * 80}ms` }}
-                />
+                <DocumentCard key={doc.slug} doc={doc} style={{ animationDelay: `${i * 80}ms` }} />
               ))}
             </div>
           ) : (
             <div className="glass-card p-8 text-center">
-              <p className="text-white/40 text-sm">
-                {t("policies.noResults")}
-              </p>
+              <p className="text-white/40 text-sm">{t("policies.noResults")}</p>
             </div>
           )}
         </div>

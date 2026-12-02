@@ -14,12 +14,9 @@ const base =
   "inline-flex items-center gap-2 font-semibold text-sm tracking-wide transition-all duration-200 cursor-pointer";
 
 const variants = {
-  primary:
-    "bg-mid hover:bg-mid/80 text-white px-8 py-4",
-  secondary:
-    "border border-frost/40 text-frost hover:bg-frost/10 px-8 py-4",
-  ghost:
-    "text-white/60 hover:text-white px-4 py-2",
+  primary: "bg-mid hover:bg-mid/80 text-white px-8 py-4",
+  secondary: "border border-frost/40 text-frost hover:bg-frost/10 px-8 py-4",
+  ghost: "text-white/60 hover:text-white px-4 py-2",
 };
 
 export default function Button({

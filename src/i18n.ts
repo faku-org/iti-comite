@@ -4,9 +4,7 @@ import es from "./locales/es.json";
 import en from "./locales/en.json";
 
 const savedLang =
-  typeof localStorage !== "undefined"
-    ? (localStorage.getItem("i18n-lang") ?? "es")
-    : "es";
+  typeof localStorage !== "undefined" ? (localStorage.getItem("i18n-lang") ?? "es") : "es";
 
 i18n.use(initReactI18next).init({
   resources: {

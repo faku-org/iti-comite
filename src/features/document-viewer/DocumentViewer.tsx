@@ -168,9 +168,7 @@ export function DocumentViewer({ githubRawUrl }: DocumentViewerProps) {
         </div>
       )}
 
-      {pages.length > 0 && (
-        <PageRenderer pages={pages} documentTitle={documentTitle} />
-      )}
+      {pages.length > 0 && <PageRenderer pages={pages} documentTitle={documentTitle} />}
     </div>
   );
 }

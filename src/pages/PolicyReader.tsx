@@ -21,7 +21,9 @@ const mdComponents: Components = {
   code: ({ children, className }) => {
     const isBlock = className?.startsWith("language-");
     return isBlock ? (
-      <pre><code className={className}>{children}</code></pre>
+      <pre>
+        <code className={className}>{children}</code>
+      </pre>
     ) : (
       <code>{children}</code>
     );
@@ -42,10 +44,11 @@ const mdComponents: Components = {
 };
 
 function formatDate(dateStr: string, lang: string): string {
-  return new Date(dateStr).toLocaleDateString(
-    lang === "es" ? "es-UY" : "en-US",
-    { year: "numeric", month: "long", day: "numeric" },
-  );
+  return new Date(dateStr).toLocaleDateString(lang === "es" ? "es-UY" : "en-US", {
+    year: "numeric",
+    month: "long",
+    day: "numeric",
+  });
 }
 
 export default function PolicyReader() {
@@ -122,9 +125,7 @@ export default function PolicyReader() {
                   <div className="print-cover-author">Facundo Presa</div>
                   <div className="print-cover-role">Candidato a Comité de Participación</div>
                 </div>
-                <time className="print-cover-date">
-                  {formatDate(meta.date, i18n.language)}
-                </time>
+                <time className="print-cover-date">{formatDate(meta.date, i18n.language)}</time>
               </div>
             </div>
 
@@ -140,63 +141,58 @@ export default function PolicyReader() {
               </div>
             )}
 
-          <article>
-            {/* Document header */}
-            <div className="mb-8">
-              <div className="flex flex-wrap items-center gap-3 mb-5">
-                <Badge label={meta.category} />
-                {meta.pinned && (
-                  <Badge label={t("policies.pinned")} variant="pinned" />
-                )}
+            <article>
+              {/* Document header */}
+              <div className="mb-8">
+                <div className="flex flex-wrap items-center gap-3 mb-5">
+                  <Badge label={meta.category} />
+                  {meta.pinned && <Badge label={t("policies.pinned")} variant="pinned" />}
+                </div>
+
+                <h1
+                  className="text-white font-sans leading-tight mb-4"
+                  style={{
+                    fontSize: "clamp(1.75rem, 4vw, 2.75rem)",
+                    fontWeight: 800,
+                    letterSpacing: "-0.03em",
+                  }}
+                >
+                  {meta.title}
+                </h1>
+
+                <time className="text-sm text-white/35">
+                  {formatDate(meta.date, i18n.language)}
+                </time>
               </div>
 
-              <h1
-                className="text-white font-sans leading-tight mb-4"
-                style={{
-                  fontSize: "clamp(1.75rem, 4vw, 2.75rem)",
-                  fontWeight: 800,
-                  letterSpacing: "-0.03em",
-                }}
-              >
-                {meta.title}
-              </h1>
+              <div className="rule mb-10" />
 
-              <time className="text-sm text-white/35">
-                {formatDate(meta.date, i18n.language)}
-              </time>
-            </div>
+              {/* Document body */}
+              <div className="prose-campaign">
+                <ReactMarkdown remarkPlugins={[remarkGfm]} components={mdComponents}>
+                  {content}
+                </ReactMarkdown>
+              </div>
 
-            <div className="rule mb-10" />
+              <div className="rule mt-12 mb-8" />
 
-            {/* Document body */}
-            <div className="prose-campaign">
-              <ReactMarkdown
-                remarkPlugins={[remarkGfm]}
-                components={mdComponents}
-              >
-                {content}
-              </ReactMarkdown>
-            </div>
-
-            <div className="rule mt-12 mb-8" />
-
-            {/* Footer actions */}
-            <div className="flex items-center justify-between flex-wrap gap-4 no-print">
-              <Link
-                to="/politicas"
-                className="text-sm text-white/40 hover:text-frost transition-colors"
-              >
-                &larr; {t("policies.backToList")}
-              </Link>
-              <button
-                onClick={() => window.print()}
-                className="inline-flex items-center gap-2 text-sm px-3 py-1.5 border border-white/20 rounded text-white/50 hover:text-white hover:border-white/40 transition-colors cursor-pointer"
-              >
-                <Printer size={14} />
-                Imprimir
-              </button>
-            </div>
-          </article>
+              {/* Footer actions */}
+              <div className="flex items-center justify-between flex-wrap gap-4 no-print">
+                <Link
+                  to="/politicas"
+                  className="text-sm text-white/40 hover:text-frost transition-colors"
+                >
+                  &larr; {t("policies.backToList")}
+                </Link>
+                <button
+                  onClick={() => window.print()}
+                  className="inline-flex items-center gap-2 text-sm px-3 py-1.5 border border-white/20 rounded text-white/50 hover:text-white hover:border-white/40 transition-colors cursor-pointer"
+                >
+                  <Printer size={14} />
+                  Imprimir
+                </button>
+              </div>
+            </article>
           </>
         )}
       </div>

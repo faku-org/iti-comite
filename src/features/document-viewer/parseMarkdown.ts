@@ -35,20 +35,14 @@ function serializeInline(nodes: PhrasingContent[]): string {
 }
 
 function escapeHtml(s: string): string {
-  return s
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;");
+  return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 }
 
 function escapeAttr(s: string): string {
   return s.replace(/"/g, "&quot;").replace(/'/g, "&#39;");
 }
 
-function serializeListItems(
-  node: Extract<RootContent, { type: "list" }>,
-  depth = 0,
-): string {
+function serializeListItems(node: Extract<RootContent, { type: "list" }>, depth = 0): string {
   const tag = node.ordered ? "ol" : "ul";
   const items = node.children
     .map((li) => {
@@ -87,10 +81,7 @@ export function parseMarkdown(markdown: string): DocumentNode[] {
 
       case "paragraph": {
         // A paragraph containing only an image becomes an image node
-        if (
-          child.children.length === 1 &&
-          child.children[0].type === "image"
-        ) {
+        if (child.children.length === 1 && child.children[0].type === "image") {
           const img = child.children[0];
           nodes.push({
             id: nanoid(),
@@ -145,9 +136,7 @@ export function parseMarkdown(markdown: string): DocumentNode[] {
       case "blockquote": {
         // Treat blockquotes as styled paragraphs
         const inner = child.children
-          .flatMap((c) =>
-            c.type === "paragraph" ? [serializeInline(c.children)] : [],
-          )
+          .flatMap((c) => (c.type === "paragraph" ? [serializeInline(c.children)] : []))
           .join(" ");
         nodes.push({
           id: nanoid(),

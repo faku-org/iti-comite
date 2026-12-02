@@ -7,9 +7,8 @@ export default function About() {
   const { ref, inView } = useInView<HTMLDivElement>();
 
   const bio =
-    siteConfig.candidate.bio[
-      i18n.language as keyof typeof siteConfig.candidate.bio
-    ] ?? siteConfig.candidate.bio.es;
+    siteConfig.candidate.bio[i18n.language as keyof typeof siteConfig.candidate.bio] ??
+    siteConfig.candidate.bio.es;
 
   return (
     <section className="bg-cobalt py-24 px-6">
@@ -39,9 +38,7 @@ export default function About() {
               {t("about.title")}
             </h2>
 
-            <p className="text-white/65 leading-relaxed text-base mb-8">
-              {bio}
-            </p>
+            <p className="text-white/65 leading-relaxed text-base mb-8">{bio}</p>
 
             <div className="rule max-w-xs" />
           </div>

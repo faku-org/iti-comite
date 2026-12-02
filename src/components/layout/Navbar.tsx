@@ -51,76 +51,76 @@ export default function Navbar() {
               : ""
           }`}
         >
-        <div className={`max-w-6xl mx-auto px-6 flex items-center justify-between transition-[height] duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] ${scrolled ? "h-14" : "h-16"}`}>
-          {/* Logo */}
-          <Link
-            to="/"
-            className="flex items-center gap-2 text-frost font-bold text-lg tracking-tight select-none"
+          <div
+            className={`max-w-6xl mx-auto px-6 flex items-center justify-between transition-[height] duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] ${scrolled ? "h-14" : "h-16"}`}
           >
-            <img
-              src="/assets/Logo_FP.png"
-              alt="FP"
-              className="h-8 w-auto rounded-lg"
-              onError={(e) => {
-                (e.currentTarget as HTMLImageElement).style.display = "none";
-                const fallback = e.currentTarget.nextElementSibling as HTMLElement;
-                if (fallback) fallback.style.display = "block";
-              }}
-            />
-            <span className="hidden text-frost font-bold text-lg" aria-hidden="true">
-              FP
-            </span>
-          </Link>
+            {/* Logo */}
+            <Link
+              to="/"
+              className="flex items-center gap-2 text-frost font-bold text-lg tracking-tight select-none"
+            >
+              <img
+                src="/assets/Logo_FP.png"
+                alt="FP"
+                className="h-8 w-auto rounded-lg"
+                onError={(e) => {
+                  (e.currentTarget as HTMLImageElement).style.display = "none";
+                  const fallback = e.currentTarget.nextElementSibling as HTMLElement;
+                  if (fallback) fallback.style.display = "block";
+                }}
+              />
+              <span className="hidden text-frost font-bold text-lg" aria-hidden="true">
+                FP
+              </span>
+            </Link>
 
-          {/* Desktop nav links */}
-          <div className="hidden md:flex items-center gap-8">
-            {links.map((link) => (
-              <Link
-                key={link.to}
-                to={link.to}
-                className={`relative text-sm font-medium transition-colors pb-0.5 ${
-                  isActive(link.to)
-                    ? "text-frost"
-                    : "text-white/65 hover:text-white"
-                }`}
+            {/* Desktop nav links */}
+            <div className="hidden md:flex items-center gap-8">
+              {links.map((link) => (
+                <Link
+                  key={link.to}
+                  to={link.to}
+                  className={`relative text-sm font-medium transition-colors pb-0.5 ${
+                    isActive(link.to) ? "text-frost" : "text-white/65 hover:text-white"
+                  }`}
+                >
+                  {link.label}
+                  {isActive(link.to) && (
+                    <span className="absolute bottom-0 left-0 right-0 h-px bg-frost" />
+                  )}
+                </Link>
+              ))}
+            </div>
+
+            {/* Right: language switcher + hamburger */}
+            <div className="flex items-center gap-5">
+              <button
+                onClick={toggleLang}
+                className="cursor-pointer text-xs font-semibold tracking-widest text-white/50 hover:text-frost uppercase transition-colors"
+                aria-label="Toggle language"
               >
-                {link.label}
-                {isActive(link.to) && (
-                  <span className="absolute bottom-0 left-0 right-0 h-px bg-frost" />
-                )}
-              </Link>
-            ))}
-          </div>
+                {i18n.language === "es" ? "ES" : "EN"}
+                <span className="text-white/25 mx-1">/</span>
+                {i18n.language === "es" ? "EN" : "ES"}
+              </button>
 
-          {/* Right: language switcher + hamburger */}
-          <div className="flex items-center gap-5">
-            <button
-              onClick={toggleLang}
-              className="cursor-pointer text-xs font-semibold tracking-widest text-white/50 hover:text-frost uppercase transition-colors"
-              aria-label="Toggle language"
-            >
-              {i18n.language === "es" ? "ES" : "EN"}
-              <span className="text-white/25 mx-1">/</span>
-              {i18n.language === "es" ? "EN" : "ES"}
-            </button>
-
-            <button
-              className="md:hidden flex flex-col gap-1.5 p-1"
-              onClick={() => setMenuOpen(!menuOpen)}
-              aria-label={menuOpen ? "Close menu" : "Open menu"}
-            >
-              <span
-                className={`block w-5 h-0.5 bg-white transition-all duration-200 ${menuOpen ? "rotate-45 translate-y-2" : ""}`}
-              />
-              <span
-                className={`block w-5 h-0.5 bg-white transition-all duration-200 ${menuOpen ? "opacity-0" : ""}`}
-              />
-              <span
-                className={`block w-5 h-0.5 bg-white transition-all duration-200 ${menuOpen ? "-rotate-45 -translate-y-2" : ""}`}
-              />
-            </button>
+              <button
+                className="md:hidden flex flex-col gap-1.5 p-1"
+                onClick={() => setMenuOpen(!menuOpen)}
+                aria-label={menuOpen ? "Close menu" : "Open menu"}
+              >
+                <span
+                  className={`block w-5 h-0.5 bg-white transition-all duration-200 ${menuOpen ? "rotate-45 translate-y-2" : ""}`}
+                />
+                <span
+                  className={`block w-5 h-0.5 bg-white transition-all duration-200 ${menuOpen ? "opacity-0" : ""}`}
+                />
+                <span
+                  className={`block w-5 h-0.5 bg-white transition-all duration-200 ${menuOpen ? "-rotate-45 -translate-y-2" : ""}`}
+                />
+              </button>
+            </div>
           </div>
-        </div>
         </div>
       </nav>
 
