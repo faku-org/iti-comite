@@ -16,12 +16,12 @@ export const siteConfig = {
   socials: [
     {
       platform: "Instagram",
-      url: "https://instagram.com/faku.sys",
-      label: "@faku.sys",
+      url: "https://instagram.com/fakusys",
+      label: "@fakusys",
     },
     {
       platform: "LinkedIn",
-      url: "https://linkedin.com/in/fakup",
+      url: "https://linkedin.com/in/fakusys",
       label: "Facundo Presa",
     },
     {
